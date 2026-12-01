@@ -32,6 +32,7 @@ import {
 } from "@/lib/checker";
 import { TestLab } from "./test-lab";
 import { Report } from "./report";
+import { PublicTitleHint } from "./public-title-hint";
 export default function Workspace() {
   const [text, setText] = useState(samples[0].text),
     [profile, setProfile] = useState(initialProfile),
@@ -313,6 +314,7 @@ export default function Workspace() {
           </aside>
         </div>
         {result && <Report result={result} key={JSON.stringify(result)} />}
+        {result?.category === "Unclassified" && <PublicTitleHint key={result.source} />}
         <TestLab />
         <footer>
           <span>NoticeWise</span>Private by design. Evidence first.
